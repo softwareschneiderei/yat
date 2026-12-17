@@ -661,15 +661,13 @@ public:
   //! \exception BAD_PATH Thrown if path format is not correct.
   //! \exception BAD_DRIVE Thrown if drive access fails.
   //! \exception FILE_ERROR Thrown if directory creation fails.
-  void mkdir(mode_t mode = 0, uid_t uid = (uid_t)-1, gid_t gid = (uid_t)-1) const
-    throw(Exception);
+  void mkdir(mode_t mode = 0, uid_t uid = (uid_t)-1, gid_t gid = (uid_t)-1) const;
 
   //! \brief Returns true if the file name is an existing link, false otherwise.
   //!
   //! \exception FILE_ERROR Thrown if file access fails.
   //! \remark Not implemented for WINDOWS plateform.
-  bool link_exist() const
-    throw(Exception);
+  bool link_exist() const;
 
   //! \brief Creates a symbolic link on *this* file.
   //! \param strTarget Symbolic link to create.
@@ -677,14 +675,12 @@ public:
   //! \param gid Group identifier.
   //! \exception FILE_ERROR Thrown if link creation fails or if owner modification fails.
   //! \remark Not implemented for WINDOWS plateform.
-  void make_sym_link(const std::string& strTarget, uid_t uid = (uid_t)-1, gid_t gid = (uid_t)-1) const
-    throw(Exception);
+  void make_sym_link(const std::string& strTarget, uid_t uid = (uid_t)-1, gid_t gid = (uid_t)-1) const;
 
   //! \brief Deletes file.
   //!
   //! \exception FILE_ERROR Thrown if file deleting fails.
-  void remove()
-    throw(Exception);
+  void remove();
 
   //! \brief Removes directory.
   //! \param bRecursive If set to false, deletes only files and symbolic links. If set to true,
@@ -692,8 +688,7 @@ public:
   //! \param bContentOnly If set to false, deletes only directory content. If set to true,
   //! deletes directory content and the directory itself.
   //! \exception FILE_ERROR Thrown if file or directory deleting fails.
-  void rmdir(bool bRecursive=false, bool bContentOnly=false)
-    throw(Exception);
+  void rmdir(bool bRecursive=false, bool bContentOnly=false);
 
   //! \brief Copies a directory and its whole content inside the (already existing) destination directory.
   //! \param strDest Destination directory.
@@ -703,26 +698,22 @@ public:
   //! \param uid User identifier.
   //! \param gid Group identifier.
   //! \exception BAD_PATH Thrown if destination directory name format is not correct.
-  void dir_copy(const std::string& strDest, bool bCreateDir=false, mode_t modeDir = 0, uid_t uid = (uid_t)-1, gid_t gid = (uid_t)-1)
-    throw(Exception);
+  void dir_copy(const std::string& strDest, bool bCreateDir=false, mode_t modeDir = 0, uid_t uid = (uid_t)-1, gid_t gid = (uid_t)-1);
 
   //! \brief Returns file size in bytes.
   //!
   //! \exception FILE_ERROR Thrown if file size access fails.
-  uint32 size() const
-    throw(Exception);
+  uint32 size() const;
 
   //! \brief Returns file size in bytes: 64bits version for files bigger than 2GB.
   //!
   //! \exception FILE_ERROR Thrown if file size access fails.
-  uint64 size64() const
-    throw(Exception);
+  uint64 size64() const;
 
   //! \brief Renames the file.
   //! \param strNewName New file name.
   //! \exception FILE_ERROR Thrown if file renaming fails.
-  void rename(const std::string& strNewName)
-    throw(Exception);
+  void rename(const std::string& strNewName);
 
   //! \brief Copies the file to the specified destination.
   //! \param strDest Destination file.
@@ -731,8 +722,7 @@ public:
   //! \exception FILE_NOT_FOUND Thrown if *this* file doesn't exist.
   //! \exception FILE_ERROR Thrown if file copy fails.
   //! \todo implement the progress notifications on Windows using the CopyFileEx functions family
-  void copy(const std::string& strDest, bool keep_metadata=false)
-    throw(Exception);
+  void copy(const std::string& strDest, bool keep_metadata=false);
 
   //! \brief Copies the file to the specified destination.
   //! \param strDest Destination file.
@@ -749,8 +739,7 @@ public:
   //! \param strDest Destination file or directory.
   //! \exception FILE_NOT_FOUND Thrown if *this* file doesn't exist.
   //! \exception FILE_ERROR Thrown if file moving fails.
-  void move(const std::string& strDest)
-    throw(Exception);
+  void move(const std::string& strDest);
 
   //! \brief Returns file last modification date & time.
   //! \param pTm Last modification time (in yat::Time format).
@@ -759,15 +748,13 @@ public:
   //! itself, not the file that it refers to.
   //! \exception FILE_ERROR Thrown if file information access fails.
   //! Specific WIN32 error : file handle creation fails.
-  void mod_time(Time *pTm, bool bLocalTime=false, bool stat_link=false) const
-    throw(Exception);
+  void mod_time(Time *pTm, bool bLocalTime=false, bool stat_link=false) const;
 
   //! \brief Sets file last modification date & time.
   //! \param tm Last modification time to set (in yat::Time format).
   //! \exception FILE_ERROR Thrown if file time modification fails.
   //! Specific WIN32 error : file handle creation fails.
-  void set_mod_time(const Time& tm) const
-    throw(Exception);
+  void set_mod_time(const Time& tm) const;
 
   //! \brief get information about the current path
   //! \param info_p FileName::Info class
@@ -779,8 +766,7 @@ public:
   //! \param mode File rights (octal value).
   //! \exception FILE_ERROR Thrown if file rights modification fails.
   //! \remark Not implemented for WINDOWS plateform.
-  void chmod(mode_t mode)
-    throw(Exception);
+  void chmod(mode_t mode);
 
   //! \brief Recursively changes rights for directory and files.
   //! \param modeFile New file right (octal value).
@@ -788,8 +774,7 @@ public:
   //! \param bCurrentLevel If set to true, changes mode to directory itself.
   //! \exception FILE_NOT_FOUND Thrown if directory doesn't exist.
   //! \exception FILE_ERROR Thrown if file or directory rights modification fails.
-  void recursive_chmod(mode_t modeFile, mode_t modeDir, bool bCurrentLevel=true)
-    throw(Exception);
+  void recursive_chmod(mode_t modeFile, mode_t modeDir, bool bCurrentLevel=true);
 
   //! \brief Recursively changes directory rights.
   //!
@@ -797,23 +782,20 @@ public:
   //! \param mode New directory rights (octal value).
   //! \exception FILE_NOT_FOUND Thrown if directory doesn't exist.
   //! \exception FILE_ERROR Thrown if directory rights modification fails.
-  void recursive_chmod_dir(mode_t mode)
-    throw(Exception);
+  void recursive_chmod_dir(mode_t mode);
 
   //! \brief Recursively changes file rights.
   //! \param mode New file rights as octal value.
   //! \exception FILE_NOT_FOUND Thrown if file doesn't exist.
   //! \exception FILE_ERROR Thrown if file rights modification fails.
-  void recursive_chmod_file(mode_t mode)
-    throw(Exception);
+  void recursive_chmod_file(mode_t mode);
 
   //! \brief Changes file owner.
   //! \param uid New user identifier.
   //! \param gid New group identifier.
   //! \exception FILE_ERROR Thrown if file owner modification fails.
   //! \remark Not implemented for WINDOWS plateform.
-  void chown(uid_t uid, gid_t gid = (uid_t)-1)
-    throw(Exception);
+  void chown(uid_t uid, gid_t gid = (uid_t)-1);
 
   //! \brief Recursively changes file owner.
   //!
@@ -822,8 +804,7 @@ public:
   //! \param gid New group identifier.
   //! \exception FILE_NOT_FOUND Thrown if file or directory doesn't exist.
   //! \exception FILE_ERROR Thrown if file or directory owner modification fails.
-  void recursive_chown(uid_t uid, gid_t gid = (uid_t)-1)
-    throw(Exception);
+  void recursive_chown(uid_t uid, gid_t gid = (uid_t)-1);
 
   //! \brief Return the md5 sum of the file
   yat::String md5sum() const;
@@ -833,8 +814,7 @@ public:
   //! The filesystem type is defined as a yat::FSType enumeration value.
   //! \exception FILE_ERROR Thrown if cannot access to filesystem information.
   //! \remark Not implemented for WINDOWS plateform.
-  FSType file_system_type() const
-    throw(Exception);
+  FSType file_system_type() const;
 
   //! \brief Returns the filesystem statistics.
   //!
@@ -845,8 +825,7 @@ public:
   //!
   //! \exception FILE_ERROR Thrown if cannot access to filesystem information.
   //! \remark Not implemented for WINDOWS plateform.
-  fsid_t file_system_id() const
-    throw(Exception);
+  fsid_t file_system_id() const;
 
   //! Sets the bloc size (in bytes) for file copy operations.
   //! \param size Bloc size in bytes.
@@ -898,24 +877,20 @@ class YAT_DECL File: public FileName
   //! \<pMemBuf\> must have been allocated by the caller.
   //! \param pMemBuf Pointer to the MemBuf object to load.
   //! \exception FILE_ERROR Thrown if file opening or reading fails.
-  void load(MemBuf *pMemBuf)
-    throw(Exception);
+  void load(MemBuf *pMemBuf);
 
   //! \brief Loads the specified string with file content.
   //!
   //! \<pString\> must have been allocated by the caller.
   //! \param pString Pointer to the string to load.
   //! \exception FILE_ERROR Thrown if file opening or reading fails.
-  void load(std::string *pString)
-    throw(Exception);
-  void load(yat::String *pString)
-    throw(Exception);
+  void load(std::string *pString);
+  void load(yat::String *pString);
 
   //! \brief Saves the specified string in the file.
   //! \param strContent string to save.
   //! \exception FILE_ERROR Thrown if file opening or writing fails.
-  void save(const std::string& strContent)
-    throw(Exception);
+  void save(const std::string& strContent);
 
   //! \brief synonym of Save
   //! \param strContent string to save.
@@ -1005,8 +980,7 @@ public:
   //! \param strPath Directory path to enumerate.
   //! \param eMode Enumeration mode.
   //! \exception BAD_PATH Thrown if specified path is not correct.
-  FileEnum(const std::string& strPath, EEnumMode eMode=ENUM_FILE)
-    throw(BadPathException);
+  FileEnum(const std::string& strPath, EEnumMode eMode=ENUM_FILE);
 
   //! \brief Destructor.
   ~FileEnum();
@@ -1016,15 +990,13 @@ public:
   //! \param strPath Path to enumerate.
   //! \param eMode Enumeration mode.
   //! \exception BAD_PATH Thrown if specified path is not correct.
-  void init(const std::string& strPath, EEnumMode eMode=ENUM_FILE)
-    throw(BadPathException);
+  void init(const std::string& strPath, EEnumMode eMode=ENUM_FILE);
 
   //! \brief Finds next file in directory.
   //!
   //! Sets path and file values to the current file found in directory.\n
   //! Returns true if a file has been found, false if not.
-  bool find()
-    throw(BadPathException, FileNotFoundException, Exception);
+  bool find();
 
   //! Closes the directory enumeration.
   void close();
@@ -1088,14 +1060,12 @@ public:
   //! \brief Reads the configuration file.
   //!
   //! \exception FILE_ERROR Thrown if file opening or reading fails.
-  void load()
-    throw(Exception);
+  void load();
 
   //! \brief Reads the configuration file.
   //!
   //! \exception FILE_ERROR Thrown if file opening or reading fails.
-  void load( const std::string& file_full_name )
-    throw(Exception);
+  void load( const std::string& file_full_name );
 
   //! \brief Reads from a string.
   //!
@@ -1207,8 +1177,7 @@ public:
   //! \param strDirectoryPath Directory path to whatch.
   //! \param eMode Watch mode.
   //! \exception BAD_PATH Thrown if specified path is not correct.
-  DirectoryWatcher(const std::string& strDirectoryPath, WatchMode eMode = ENUM_FIRST)
-     throw( Exception);
+  DirectoryWatcher(const std::string& strDirectoryPath, WatchMode eMode = ENUM_FIRST);
 
   //! \brief Gets new, changed and removed file names since last call.
   //! \param vecNewFilesPtr List of new file names.
@@ -1216,8 +1185,7 @@ public:
   //! \param vecRemovedFileNamePtr List of deleted file names.
   //! \exception BAD_PATH Thrown if current path is not correct.
   void get_changes(FileNamePtrVector *vecNewFilesPtr, FileNamePtrVector *vecChangedFileNamePtr=NULL,
-                    FileNamePtrVector *vecRemovedFileNamePtr=NULL)
-    throw( Exception);
+                    FileNamePtrVector *vecRemovedFileNamePtr=NULL);
 
   //! \brief Has the directory changed ?
   //!

@@ -258,7 +258,7 @@ std::string FileName::ext() const
 //----------------------------------------------------------------------------
 // FileName::remove
 //----------------------------------------------------------------------------
-void FileName::remove() throw( Exception )
+void FileName::remove()
 {
   if( is_valid() )
   {
@@ -273,7 +273,7 @@ void FileName::remove() throw( Exception )
 //----------------------------------------------------------------------------
 // FileName::rmdir
 //----------------------------------------------------------------------------
-void FileName::rmdir(bool bRecursive, bool bContentOnly) throw( Exception )
+void FileName::rmdir(bool bRecursive, bool bContentOnly)
 {
   if( !is_path_name() )
     throw BadPathException(Format(ERR_DELETE_DIRECTORY).arg(full_name()), "FileName::rmdir");
@@ -317,7 +317,7 @@ void FileName::rmdir(bool bRecursive, bool bContentOnly) throw( Exception )
 //----------------------------------------------------------------------------
 // FileName::rename
 //----------------------------------------------------------------------------
-void FileName::rename(const std::string& strNewName) throw( Exception )
+void FileName::rename(const std::string& strNewName)
 {
   if( is_valid() )
   {
@@ -334,7 +334,7 @@ void FileName::rename(const std::string& strNewName) throw( Exception )
 //-------------------------------------------------------------------
 // FileName::dir_copy
 //-------------------------------------------------------------------
-void FileName::dir_copy(const std::string& strDest, bool bCreateDir, mode_t modeDir, uid_t uid, gid_t gid) throw( Exception )
+void FileName::dir_copy(const std::string& strDest, bool bCreateDir, mode_t modeDir, uid_t uid, gid_t gid)
 {
   FileName fnDst;
 
@@ -373,7 +373,7 @@ void FileName::dir_copy(const std::string& strDest, bool bCreateDir, mode_t mode
 //-------------------------------------------------------------------
 // FileName::recursive_chmod
 //-------------------------------------------------------------------
-void FileName::recursive_chmod(mode_t modeFile, mode_t modeDir, bool bCurrentLevel) throw( Exception )
+void FileName::recursive_chmod(mode_t modeFile, mode_t modeDir, bool bCurrentLevel)
 {
   if( is_null() )
     // changing file mod has no effect on /dev/null
@@ -404,7 +404,7 @@ void FileName::recursive_chmod(mode_t modeFile, mode_t modeDir, bool bCurrentLev
 //-------------------------------------------------------------------
 // FileName::recursive_chmod_file
 //-------------------------------------------------------------------
-void FileName::recursive_chmod_file(mode_t mode) throw( Exception )
+void FileName::recursive_chmod_file(mode_t mode)
 {
   if( is_null() )
     // changing file mod has no effect on /dev/null
@@ -431,7 +431,7 @@ void FileName::recursive_chmod_file(mode_t mode) throw( Exception )
 //-------------------------------------------------------------------
 // FileName::recursive_chmod_dir
 //-------------------------------------------------------------------
-void FileName::recursive_chmod_dir(mode_t mode) throw( Exception )
+void FileName::recursive_chmod_dir(mode_t mode)
 {
   if( is_null() )
     // changing file mod has no effect on /dev/null
@@ -455,7 +455,7 @@ void FileName::recursive_chmod_dir(mode_t mode) throw( Exception )
 //-------------------------------------------------------------------
 // FileName::recursive_chown
 //-------------------------------------------------------------------
-void FileName::recursive_chown(uid_t uid, gid_t gid) throw( Exception )
+void FileName::recursive_chown(uid_t uid, gid_t gid)
 {
   if( is_null() )
     // changing file owner has no effect on /dev/null
@@ -501,7 +501,7 @@ bool FileName::is_empty_dir() const
 //-------------------------------------------------------------------
 // FileName::copy
 //-------------------------------------------------------------------
-void FileName::copy(const std::string& dst, bool keep_metadata) throw( Exception )
+void FileName::copy(const std::string& dst, bool keep_metadata)
 {
   priv_copy(dst, NULL, keep_metadata);
 }
@@ -659,7 +659,7 @@ TempFileName::TempFileName(const std::string& strPath)
 //-------------------------------------------------------------------
 // File::load(MemBuf)
 //-------------------------------------------------------------------
-void File::load(MemBuf *pBuf) throw(Exception)
+void File::load(MemBuf *pBuf)
 {
   // Open source file
   FILE *fi = fopen(full_name().c_str(), "rb");
@@ -694,7 +694,7 @@ void File::load(MemBuf *pBuf) throw(Exception)
 //-------------------------------------------------------------------
 // File::load(std::string*)
 //-------------------------------------------------------------------
-void File::load(std::string *pString) throw(Exception)
+void File::load(std::string *pString)
 {
   MemBuf buf;
   load(&buf);
@@ -704,7 +704,7 @@ void File::load(std::string *pString) throw(Exception)
 //-------------------------------------------------------------------
 // File::load(yat::String*)
 //-------------------------------------------------------------------
-void File::load(yat::String *pString) throw(Exception)
+void File::load(yat::String *pString)
 {
   MemBuf buf;
   load(&buf);
@@ -714,7 +714,7 @@ void File::load(yat::String *pString) throw(Exception)
 //-------------------------------------------------------------------
 // File::save
 //-------------------------------------------------------------------
-void File::save(const std::string& strContent) throw(Exception)
+void File::save(const std::string& strContent)
 {
   if( !is_null() )
   {
@@ -782,7 +782,7 @@ CfgFile::CfgFile(const FileName& file_name) : File(file_name.full_name()) { }
 //-----------------------------------------------------------------------------
 // CfgFile::load
 //-----------------------------------------------------------------------------
-void CfgFile::load() throw(Exception)
+void CfgFile::load()
 {
   try
   {
@@ -800,7 +800,7 @@ void CfgFile::load() throw(Exception)
 //-----------------------------------------------------------------------------
 // CfgFile::load
 //-----------------------------------------------------------------------------
-void CfgFile::load(const std::string& file_full_name) throw(Exception)
+void CfgFile::load(const std::string& file_full_name)
 {
   m_dictSection.clear();
   m_strSection = "";
@@ -1075,7 +1075,7 @@ DirectoryWatcher::Entry::Entry(const std::string& strFullName)
 //-----------------------------------------------------------------------------
 // DirectoryWatcher::DirectoryWatcher
 //-----------------------------------------------------------------------------
-DirectoryWatcher::DirectoryWatcher(const std::string& strDirectoryPath, WatchMode eMode) throw(Exception)
+DirectoryWatcher::DirectoryWatcher(const std::string& strDirectoryPath, WatchMode eMode)
 {
   set(strDirectoryPath);
   m_bDirectoryHasChanged = false;
@@ -1144,7 +1144,7 @@ bool DirectoryWatcher::has_changed()
 //-----------------------------------------------------------------------------
 void DirectoryWatcher::get_changes(FileNamePtrVector *pvecNewFilesPtr,
                                   FileNamePtrVector *pvecChangedFileNamePtr,
-                  FileNamePtrVector *pvecRemovedFileNamePtr) throw(Exception)
+                  FileNamePtrVector *pvecRemovedFileNamePtr)
 {
   Time tmModTimeDir;
 

@@ -268,7 +268,6 @@ void FileName::convert_separators(std::string *pstr)
 // FileName::mkdir
 //----------------------------------------------------------------------------
 void FileName::mkdir(mode_t mode, uid_t uid, gid_t gid) const
-  throw( Exception )
 {
   if( is_null() )
     // cannot create the null file
@@ -359,7 +358,7 @@ void FileName::mkdir(mode_t mode, uid_t uid, gid_t gid) const
 //----------------------------------------------------------------------------
 // FileName::link_exist
 //----------------------------------------------------------------------------
-bool FileName::link_exist() const throw( Exception )
+bool FileName::link_exist() const
 {
   if( is_null() )
     // The null file is not a link
@@ -379,7 +378,7 @@ bool FileName::link_exist() const throw( Exception )
 //----------------------------------------------------------------------------
 // FileName::make_sym_link
 //----------------------------------------------------------------------------
-void FileName::make_sym_link(const std::string& strTarget, uid_t uid, gid_t gid) const throw( Exception )
+void FileName::make_sym_link(const std::string& strTarget, uid_t uid, gid_t gid) const
 {
   if( is_null() )
     return;
@@ -405,7 +404,7 @@ void FileName::make_sym_link(const std::string& strTarget, uid_t uid, gid_t gid)
 //----------------------------------------------------------------------------
 // FileName::size
 //----------------------------------------------------------------------------
-uint32 FileName::size() const throw( Exception )
+uint32 FileName::size() const
 {
   if( is_null() )
     return 0;
@@ -422,7 +421,7 @@ uint32 FileName::size() const throw( Exception )
 //----------------------------------------------------------------------------
 // FileName::size64
 //----------------------------------------------------------------------------
-uint64 FileName::size64() const throw( Exception )
+uint64 FileName::size64() const
 {
   if( is_null() )
     return 0;
@@ -439,7 +438,7 @@ uint64 FileName::size64() const throw( Exception )
 //----------------------------------------------------------------------------
 // FileName::mod_time
 //----------------------------------------------------------------------------
-void FileName::mod_time(Time *pTm, bool bLocalTime, bool stat_link) const throw( Exception )
+void FileName::mod_time(Time *pTm, bool bLocalTime, bool stat_link) const
 {
   if( is_null() )
   {
@@ -471,7 +470,7 @@ void FileName::mod_time(Time *pTm, bool bLocalTime, bool stat_link) const throw(
 //----------------------------------------------------------------------------
 // FileName::set_mod_time
 //----------------------------------------------------------------------------
-void FileName::set_mod_time(const Time& tm) const throw( Exception )
+void FileName::set_mod_time(const Time& tm) const
 {
   if( is_null() )
     return;
@@ -691,7 +690,7 @@ void FileName::priv_copy(const std::string& strDst, yat::String* md5sum_p, bool 
 //-------------------------------------------------------------------
 // FileName::move
 //-------------------------------------------------------------------
-void FileName::move(const std::string& strDest) throw( Exception )
+void FileName::move(const std::string& strDest)
 {
   if( !file_exist() )
   { // File doesn't exists
@@ -741,7 +740,7 @@ void FileName::move(const std::string& strDest) throw( Exception )
 //-------------------------------------------------------------------
 // FileName::file_system_type
 //-------------------------------------------------------------------
-FileName::FSType FileName::file_system_type() const throw( Exception )
+FileName::FSType FileName::file_system_type() const
 {
   struct statfs buf;
   int iRc = statfs(PSZ(path()), &buf);
@@ -756,7 +755,7 @@ FileName::FSType FileName::file_system_type() const throw( Exception )
 //-------------------------------------------------------------------
 // FileName::file_system_id
 //-------------------------------------------------------------------
-fsid_t FileName::file_system_id() const throw( Exception )
+fsid_t FileName::file_system_id() const
 {
   struct statfs buf;
 
@@ -853,7 +852,7 @@ void FileName::info( Info* info_p, bool follow_link ) const
 //-------------------------------------------------------------------
 // FileName::chmod
 //-------------------------------------------------------------------
-void FileName::chmod(mode_t mode) throw( Exception )
+void FileName::chmod(mode_t mode)
 {
   if( is_null() )
     return;
@@ -876,7 +875,7 @@ void FileName::chmod(mode_t mode) throw( Exception )
 //-------------------------------------------------------------------
 // FileName::chown
 //-------------------------------------------------------------------
-void FileName::chown(uid_t uid, gid_t gid) throw( Exception )
+void FileName::chown(uid_t uid, gid_t gid)
 {
   if( is_null() )
     return;
@@ -990,7 +989,7 @@ yat::String FileName::md5sum() const
 //-------------------------------------------------------------------
 // Initialisation
 //-------------------------------------------------------------------
-FileEnum::FileEnum(const std::string& strPath, EEnumMode eMode) throw(BadPathException)
+FileEnum::FileEnum(const std::string& strPath, EEnumMode eMode)
 {
   m_dirDir = NULL;
   init(strPath, eMode);
@@ -1007,7 +1006,7 @@ FileEnum::~FileEnum()
 //-------------------------------------------------------------------
 // FileEnum::init
 //-------------------------------------------------------------------
-void FileEnum::init(const std::string& strPath, EEnumMode eMode) throw(BadPathException)
+void FileEnum::init(const std::string& strPath, EEnumMode eMode)
 {
   close();
   m_eMode = eMode;
@@ -1030,7 +1029,7 @@ void FileEnum::init(const std::string& strPath, EEnumMode eMode) throw(BadPathEx
 //-------------------------------------------------------------------
 // FileEnum::find
 //-------------------------------------------------------------------
-bool FileEnum::find() throw(BadPathException, FileNotFoundException, Exception)
+bool FileEnum::find()
 {
   struct dirent *dirEntry;
   std::string str;

@@ -16,10 +16,15 @@ add_compile_definitions(YAT_PROJECT_NAME=${PROJECT_NAME})
 add_compile_definitions(YAT_PROJECT_VERSION=${PROJECT_VERSION})
 
 if (UNIX)
-    add_definitions(-std=c++0x)
     add_compile_definitions(_FILE_OFFSET_BITS=64)
     add_compile_definitions(YAT_HAS_GNUREGEX)
 endif()
+
+if (UBUNTU_VERSION VERSION_EQUAL 24.04)
+    set(CMAKE_CXX_STANDARD 17)
+else ()
+    set(CMAKE_CXX_STANDARD 14)
+endif ()
 
 if (WIN32 AND BUILD_SHARED_LIBS MATCHES "ON")
     add_compile_definitions(YAT_DLL)
@@ -38,9 +43,11 @@ endif()
 
 set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
 set(CPACK_PACKAGE_CONTACT "Mihael Koep <mihael.koep@softwareschneiderei.de>")
+set(CPACK_PACKAGE_RELEASE 2)
+
 set(CPACK_GENERATOR DEB)
 set(CPACK_DEBIAN_PACKAGE_NAME ${PROJECT_NAME})
 set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
-set(CPACK_DEBIAN_PACKAGE_RELEASE 1ubuntu~${UBUNTU_VERSION})
+set(CPACK_DEBIAN_PACKAGE_RELEASE ${CPACK_PACKAGE_RELEASE}ubuntu~${UBUNTU_VERSION})
 
 include(CPack)
